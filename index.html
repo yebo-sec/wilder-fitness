@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vantrisec — Tecnología para tu negocio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #10131A;
+    --bg-panel: #171B26;
+    --bg-panel-hover: #1D2230;
+    --line: #2A3040;
+    --text: #EDEFF4;
+    --text-muted: #8B93A6;
+    --amber: #35D07F;
+    --amber-dim: #17352A;
+    --teal: #9B87F5;
+    --danger: #FF5A5A;
+    --radius: 10px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Space Grotesk', sans-serif; font-weight:600; letter-spacing:-0.01em;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  ::selection{background:var(--amber); color:#10131A;}
+  :focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- STATUS DOT ---------- */
+  .dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--teal);
+    display:inline-block;
+    box-shadow:0 0 0 0 rgba(155,135,245,0.6);
+    animation:pulse 2.4s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(155,135,245,0.45);}
+    70%{box-shadow:0 0 0 7px rgba(155,135,245,0);}
+    100%{box-shadow:0 0 0 0 rgba(155,135,245,0);}
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(16,19,26,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:68px;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Space Grotesk'; font-weight:700; font-size:1.1rem;}
+  .brand .mark{
+    width:26px; height:26px; border-radius:6px;
+    background:linear-gradient(135deg, var(--amber), #8FF0B8);
+    display:flex; align-items:center; justify-content:center;
+    color:#10131A; font-size:0.75rem; font-weight:700;
+  }
+  .navlinks{display:flex; gap:36px; align-items:center;}
+  .navlinks a{color:var(--text-muted); font-size:0.92rem; transition:color 0.2s;}
+  .navlinks a:hover{color:var(--text);}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:11px 20px; border-radius:8px;
+    font-size:0.9rem; font-weight:600;
+    border:1px solid transparent;
+    cursor:pointer; transition:all 0.2s;
+  }
+  .btn-primary{background:var(--amber); color:#10131A;}
+  .btn-primary:hover{background:#FFA85E; transform:translateY(-1px);}
+  .btn-ghost{border-color:var(--line); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--amber); color:var(--amber);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:96px 0 72px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';
+    position:absolute; top:-200px; right:-150px;
+    width:500px; height:500px; border-radius:50%;
+    background:radial-gradient(circle, rgba(53,208,127,0.10), transparent 70%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono'; font-size:0.78rem;
+    color:var(--teal); background:rgba(155,135,245,0.08);
+    border:1px solid rgba(155,135,245,0.25);
+    padding:6px 12px; border-radius:100px;
+    margin-bottom:28px;
+  }
+  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:64px; align-items:center;}
+  .hero h1{
+    font-size:clamp(2.4rem, 4.5vw, 3.6rem);
+    line-height:1.08;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:normal; color:var(--amber);
+  }
+  .hero p.lead{
+    color:var(--text-muted); font-size:1.08rem; max-width:480px; margin-bottom:32px;
+  }
+  .hero-actions{display:flex; gap:14px; margin-bottom:40px;}
+  .hero-stats{display:flex; gap:32px;}
+  .hero-stats div{border-left:2px solid var(--line); padding-left:14px;}
+  .hero-stats .num{font-family:'Space Grotesk'; font-size:1.5rem; font-weight:700; color:var(--text);}
+  .hero-stats .lbl{font-size:0.78rem; color:var(--text-muted); margin-top:2px;}
+
+  /* Console panel visual */
+  .console{
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.5);
+  }
+  .console-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:12px 16px; border-bottom:1px solid var(--line);
+    background:rgba(255,255,255,0.02);
+  }
+  .console-bar .dots{display:flex; gap:6px;}
+  .console-bar .dots span{width:9px; height:9px; border-radius:50%; background:var(--line);}
+  .console-bar .title{margin-left:auto; font-family:'IBM Plex Mono'; font-size:0.72rem; color:var(--text-muted);}
+  .console-body{padding:20px;}
+  .console-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:13px 14px; border-radius:8px;
+    margin-bottom:8px;
+    background:rgba(255,255,255,0.015);
+    border:1px solid transparent;
+    transition:border-color 0.2s;
+  }
+  .console-row:hover{border-color:var(--line);}
+  .console-row .left{display:flex; align-items:center; gap:12px;}
+  .console-row .name{font-size:0.88rem; font-weight:500;}
+  .console-row .status{font-family:'IBM Plex Mono'; font-size:0.7rem; color:var(--teal);}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{padding:88px 0; border-bottom:1px solid var(--line);}
+  .section-head{max-width:600px; margin-bottom:56px;}
+  .section-head .tag{font-family:'IBM Plex Mono'; font-size:0.78rem; color:var(--amber); margin-bottom:14px; display:block;}
+  .section-head h2{font-size:clamp(1.8rem, 3vw, 2.4rem); margin-bottom:14px;}
+  .section-head p{color:var(--text-muted); font-size:1.02rem;}
+
+  /* ---------- SERVICES GRID ---------- */
+  .services{display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden;}
+  .service{
+    background:var(--bg-panel);
+    padding:32px 28px;
+    transition:background 0.25s;
+    position:relative;
+  }
+  .service:hover{background:var(--bg-panel-hover);}
+  .service .top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:22px;}
+  .service .icon{
+    width:42px; height:42px; border-radius:9px;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--amber-dim); color:var(--amber);
+    font-size:1.2rem;
+  }
+  .service .id{font-family:'IBM Plex Mono'; font-size:0.72rem; color:var(--text-muted);}
+  .service h3{font-size:1.12rem; margin-bottom:10px;}
+  .service p{color:var(--text-muted); font-size:0.92rem; margin-bottom:18px;}
+  .service .status-line{
+    display:flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono'; font-size:0.72rem; color:var(--teal);
+    padding-top:14px; border-top:1px solid var(--line);
+  }
+
+  /* ---------- PROCESS ---------- */
+  .process{display:grid; grid-template-columns:repeat(4, 1fr); gap:24px;}
+  .step{position:relative; padding-top:20px;}
+  .step .n{font-family:'IBM Plex Mono'; font-size:0.78rem; color:var(--amber); margin-bottom:14px; display:block;}
+  .step h3{font-size:1.05rem; margin-bottom:8px;}
+  .step p{color:var(--text-muted); font-size:0.9rem;}
+  .step::before{
+    content:''; position:absolute; top:0; left:0; width:32px; height:2px; background:var(--amber);
+  }
+
+  /* ---------- WHY ---------- */
+  .why-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start;}
+  .why-list{display:flex; flex-direction:column; gap:24px;}
+  .why-item{display:flex; gap:16px;}
+  .why-item .num{font-family:'IBM Plex Mono'; color:var(--text-muted); font-size:0.85rem; padding-top:2px;}
+  .why-item h4{font-size:1rem; margin-bottom:4px;}
+  .why-item p{color:var(--text-muted); font-size:0.9rem;}
+
+  .who-panel{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:14px; padding:32px;
+  }
+  .who-panel .mono{color:var(--teal); font-size:0.75rem; display:block; margin-bottom:18px;}
+  .who-tags{display:flex; flex-wrap:wrap; gap:10px;}
+  .who-tags span{
+    font-size:0.85rem; padding:8px 14px; border-radius:100px;
+    border:1px solid var(--line); color:var(--text-muted);
+  }
+
+  /* ---------- CTA / CONTACT ---------- */
+  .cta-section{padding:96px 0; text-align:center; position:relative;}
+  .cta-section h2{font-size:clamp(2rem, 4vw, 2.8rem); margin-bottom:18px;}
+  .cta-section p{color:var(--text-muted); max-width:520px; margin:0 auto 36px;}
+  .cta-actions{display:flex; gap:14px; justify-content:center;}
+
+  footer{padding:40px 0; }
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+  footer .foot-brand{display:flex; align-items:center; gap:10px; color:var(--text-muted); font-size:0.88rem;}
+  footer .foot-links{display:flex; gap:24px;}
+  footer .foot-links a{color:var(--text-muted); font-size:0.85rem; transition:color 0.2s;}
+  footer .foot-links a:hover{color:var(--amber);}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity 0.6s ease, transform 0.6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr; gap:48px;}
+    .services{grid-template-columns:1fr;}
+    .process{grid-template-columns:1fr 1fr;}
+    .why-grid{grid-template-columns:1fr;}
+    .navlinks{display:none;}
+    .hero-stats{flex-wrap:wrap; row-gap:16px;}
+  }
+  @media (max-width:520px){
+    .process{grid-template-columns:1fr;}
+    .wrap{padding:0 20px;}
+    .cta-actions{flex-direction:column; width:100%;}
+  }
+
+  /* ---------- WHATSAPP FLOTANTE ---------- */
+  .wa-float{
+    position:fixed; bottom:24px; right:24px; z-index:60;
+    width:56px; height:56px; border-radius:50%;
+    background:var(--amber);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 24px -6px rgba(53,208,127,0.5);
+    transition:transform 0.2s;
+  }
+  .wa-float:hover{transform:scale(1.06);}
+  .wa-float svg{width:28px; height:28px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="mark">V</span>Vantrisec</div>
+    <div class="navlinks">
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#nosotros">Por qué Vantrisec</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <a href="https://wa.me/573134843146?text=Hola%20Vantrisec%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener" class="btn btn-primary">Escríbenos por WhatsApp</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>DISPONIBLE PARA NUEVOS PROYECTOS</span>
+      <h1>La infraestructura tecnológica<br>de tu negocio, <em>en un solo lugar</em>.</h1>
+      <p class="lead">Desarrollamos, protegemos y mantenemos la tecnología que tu empresa necesita para funcionar: aplicaciones, sitios web, automatización y seguridad, con un mismo equipo respondiendo por todo.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/573134843146?text=Hola%20Vantrisec%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener" class="btn btn-primary">Escríbenos por WhatsApp</a>
+        <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="num">5</div><div class="lbl">áreas de servicio</div></div>
+        <div><div class="num">24/7</div><div class="lbl">soporte técnico</div></div>
+        <div><div class="num">1</div><div class="lbl">equipo, sin intermediarios</div></div>
+      </div>
+    </div>
+
+    <div class="console">
+      <div class="console-bar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="title mono">vantrisec // estado_de_sistemas</div>
+      </div>
+      <div class="console-body">
+        <div class="console-row"><div class="left"><span class="dot"></span><span class="name">Desarrollo de apps</span></div><span class="status mono">ACTIVO</span></div>
+        <div class="console-row"><div class="left"><span class="dot"></span><span class="name">Sitios web</span></div><span class="status mono">ACTIVO</span></div>
+        <div class="console-row"><div class="left"><span class="dot"></span><span class="name">Automatización</span></div><span class="status mono">ACTIVO</span></div>
+        <div class="console-row"><div class="left"><span class="dot"></span><span class="name">Ciberseguridad</span></div><span class="status mono">MONITOREANDO</span></div>
+        <div class="console-row"><div class="left"><span class="dot"></span><span class="name">Soporte técnico</span></div><span class="status mono">EN LÍNEA</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="servicios">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">// SERVICIOS</span>
+      <h2>Todo lo que tu negocio necesita, desde un mismo proveedor.</h2>
+      <p>No importa si necesitas construir algo nuevo o proteger lo que ya tienes: cubrimos el ciclo completo.</p>
+    </div>
+
+    <div class="services reveal">
+      <div class="service">
+        <div class="top"><div class="icon">◆</div><span class="id mono">01</span></div>
+        <h3>Apps a medida</h3>
+        <p>Sistemas hechos para tu operación real: gestión de citas, inventario, reservas, o lo que tu negocio necesite — sin pagar por funciones que no vas a usar.</p>
+        <div class="status-line"><span class="dot"></span>A medida, no plantillas</div>
+      </div>
+      <div class="service">
+        <div class="top"><div class="icon">◇</div><span class="id mono">02</span></div>
+        <h3>Sitios web</h3>
+        <p>Sitios rápidos, claros y pensados para convertir visitas en clientes. Desde landing pages hasta plataformas con backend propio.</p>
+        <div class="status-line"><span class="dot"></span>Diseño + desarrollo</div>
+      </div>
+      <div class="service">
+        <div class="top"><div class="icon">▲</div><span class="id mono">03</span></div>
+        <h3>Automatización</h3>
+        <p>Scripts y flujos que eliminan trabajo manual repetitivo: reportes, integraciones, procesos internos, apoyados en Python e IA cuando corresponde.</p>
+        <div class="status-line"><span class="dot"></span>Menos tareas manuales</div>
+      </div>
+      <div class="service">
+        <div class="top"><div class="icon">■</div><span class="id mono">04</span></div>
+        <h3>Ciberseguridad</h3>
+        <p>Revisión de vulnerabilidades, buenas prácticas y monitoreo para que un incidente de seguridad no detenga tu negocio.</p>
+        <div class="status-line"><span class="dot"></span>Monitoreo continuo</div>
+      </div>
+      <div class="service">
+        <div class="top"><div class="icon">●</div><span class="id mono">05</span></div>
+        <h3>Soporte técnico</h3>
+        <p>Un equipo real respondiendo cuando algo falla — no un ticket perdido en una cola. Mantenimiento y resolución de incidentes.</p>
+        <div class="status-line"><span class="dot"></span>Respuesta rápida</div>
+      </div>
+      <div class="service">
+        <div class="top"><div class="icon">✦</div><span class="id mono">06</span></div>
+        <h3>Consultoría técnica</h3>
+        <p>¿No sabes por dónde partir? Te ayudamos a definir qué construir primero y con qué stack, antes de invertir en desarrollo.</p>
+        <div class="status-line"><span class="dot"></span>Diagnóstico incluido</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="proceso">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">// CÓMO TRABAJAMOS</span>
+      <h2>Un proceso simple, de principio a fin.</h2>
+      <p>Sin letra chica ni sorpresas a mitad de camino.</p>
+    </div>
+    <div class="process reveal">
+      <div class="step">
+        <span class="n mono">01</span>
+        <h3>Diagnóstico</h3>
+        <p>Entendemos tu operación y qué problema real hay que resolver, antes de proponer nada.</p>
+      </div>
+      <div class="step">
+        <span class="n mono">02</span>
+        <h3>Propuesta</h3>
+        <p>Te mostramos alcance, tiempos y costo claro — tú decides si avanzamos.</p>
+      </div>
+      <div class="step">
+        <span class="n mono">03</span>
+        <h3>Construcción</h3>
+        <p>Desarrollamos con avances visibles, no una entrega única al final.</p>
+      </div>
+      <div class="step">
+        <span class="n mono">04</span>
+        <h3>Soporte continuo</h3>
+        <p>Seguimos disponibles después del lanzamiento, no desaparecemos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="nosotros">
+  <div class="wrap why-grid">
+    <div class="reveal">
+      <span class="tag">// POR QUÉ VANTRISEC</span>
+      <h2 style="margin-bottom:32px;">Un solo equipo, en vez de cinco proveedores distintos.</h2>
+      <div class="why-list">
+        <div class="why-item">
+          <span class="num mono">—</span>
+          <div><h4>Sin traspasos de un proveedor a otro</h4><p>Quien construye tu sistema es quien lo protege y lo mantiene. Nadie se lava las manos.</p></div>
+        </div>
+        <div class="why-item">
+          <span class="num mono">—</span>
+          <div><h4>Comunicación directa</h4><p>Hablas con quien programa, no con un intermediario comercial que reenvía tus mensajes.</p></div>
+        </div>
+        <div class="why-item">
+          <span class="num mono">—</span>
+          <div><h4>Precio ajustado a lo que necesitas</h4><p>Nada de paquetes cerrados con funciones de más. Cobramos por lo que tu negocio realmente usa.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="who-panel reveal">
+      <span class="mono">PARA QUIÉN ES VANTRISEC</span>
+      <p style="color:var(--text-muted); font-size:0.95rem; margin-bottom:22px;">Trabajamos con cualquier negocio que dependa de la tecnología para operar, crecer o proteger lo que ya construyó — sin importar su tamaño o rubro.</p>
+      <div class="who-tags">
+        <span>Comercio y retail</span>
+        <span>Salud y clínicas</span>
+        <span>Hotelería</span>
+        <span>Servicios profesionales</span>
+        <span>Startups</span>
+        <span>Industria y logística</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contacto">
+  <div class="wrap">
+    <span class="eyebrow reveal"><span class="dot"></span>RESPUESTA EN MENOS DE 24 HORAS</span>
+    <h2 class="reveal">¿Listo para poner en orden tu tecnología?</h2>
+    <p class="reveal">Cuéntanos qué necesitas y te devolvemos un diagnóstico claro, sin compromiso.</p>
+    <div class="cta-actions reveal">
+      <a href="https://wa.me/573134843146?text=Hola%20Vantrisec%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener" class="btn btn-primary">WhatsApp: +57 313 484 3146</a>
+      <a href="mailto:vantrisec@gmail.com" class="btn btn-ghost">vantrisec@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-brand"><span class="mark" style="width:22px;height:22px;font-size:0.65rem;">V</span>Vantrisec — Tecnología para tu negocio</div>
+    <div class="foot-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/573134843146?text=Hola%20Vantrisec%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener" class="wa-float" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#10131A"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.29-1.39a9.87 9.87 0 0 0 4.7 1.2h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.11.11-1.79-.11-.41-.13-.94-.3-1.62-.6-2.85-1.23-4.71-4.1-4.85-4.29-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.08 1-2.37.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.14.07.15.12.32.02.51-.09.19-.14.3-.28.47-.14.16-.29.36-.42.48-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.45.12.61-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.64-.14.26.1 1.66.78 1.94.93.28.14.47.21.53.33.07.12.07.68-.17 1.36Z"/></svg>
+</a>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
